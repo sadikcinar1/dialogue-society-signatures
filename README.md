@@ -1,5 +1,18 @@
 # Dialogue Society email signatures
 
+> **The current signature app is v8.10, in [`app/`](app/).** Live at
+> https://dialogue-signatures.scinar.workers.dev
+>
+> Everything else in this repository (`src/`, `docs/`, `build.py`, `CLAUDE.md`
+> and the rest of this page) is the earlier August 2026 design. Its footer says
+> "v10", but it is **older** than v8.10: the numbering was restarted.
+>
+> To deploy, upload all three files in `app/` together: `index.html`,
+> `ds-mark.png` and `kavs-logo.png`. Signatures link to the two images, so they
+> must stay at the same address. `build.py` does not touch `app/`.
+>
+> `docs/` (the old GitHub Pages address) only redirects to the live app.
+
 A three-page static site that produces the organisation's email signatures —
 personal or branch — plus two finished signature pages that need no form
 filling.

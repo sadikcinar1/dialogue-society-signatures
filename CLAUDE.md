@@ -1,5 +1,11 @@
 # Dialogue Society email signatures
 
+> **Current app: v8.10, in `app/`.** `docs/` now holds only hand-written
+> redirects from the old GitHub Pages address to
+> https://dialogue-signatures.scinar.workers.dev, and `build.py` no longer
+> writes to it. Everything below describes the earlier August 2026 design
+> ("v10", older than v8.10), including what it says about `docs/`.
+
 A three-page static site that produces the organisation's email signatures,
 plus two finished signature pages. No backend, no database, no framework.
 

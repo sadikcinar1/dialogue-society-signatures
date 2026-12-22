@@ -7,7 +7,6 @@ Outputs:
     dist/site/               the whole site -- app plus both finished pages
     dist/app-preview.html    the app without the download button, for embedding
     dist/dialogue-society-signature-app-<VERSION>.zip
-    docs/                    a copy of dist/site, which is what GitHub Pages serves
 
 The site is one flat folder because the three pages link to each other by
 relative name. Splitting the app and the finished pages into separate folders,
@@ -33,7 +32,7 @@ VLABEL  = '%s · %s' % (VERSION, LAYOUT)
 ROOT   = os.path.dirname(os.path.abspath(__file__))
 DIST   = os.path.join(ROOT, 'dist')
 SITE   = os.path.join(DIST, 'site')
-DOCS   = os.path.join(ROOT, 'docs')          # GitHub Pages serves this folder
+# docs/ is not built: GitHub Pages serves redirects to the current app from it.
 ASSETS = os.path.join(ROOT, 'assets')
 
 
@@ -74,7 +73,6 @@ def render(**data):
 
 def main():
     shutil.rmtree(DIST, ignore_errors=True)
-    shutil.rmtree(DOCS, ignore_errors=True)
     os.makedirs(SITE, exist_ok=True)
 
     mark   = mark_data_uri()
@@ -116,11 +114,8 @@ def main():
         for f in sorted(os.listdir(SITE)):
             z.write(os.path.join(SITE, f), f)
 
-    # ---- what GitHub Pages publishes -----------------------------------
-    shutil.copytree(SITE, DOCS)
-
     print('built %s (%s)\n' % (VERSION, LAYOUT))
-    for base in (DIST, DOCS):
+    for base in (DIST,):
         for root, _, files in os.walk(base):
             for f in sorted(files):
                 p = os.path.join(root, f)
