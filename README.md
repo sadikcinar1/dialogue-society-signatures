@@ -10,6 +10,8 @@
 > To deploy, upload all three files in `app/` together: `index.html`,
 > `ds-mark.png` and `kavs-logo.png`. Signatures link to the two images, so they
 > must stay at the same address. `build.py` does not touch `app/`.
+>
+> `docs/` (the old GitHub Pages address) only redirects to the live app.
 
 A three-page static site that produces the organisation's email signatures —
 personal or branch — plus two finished signature pages that need no form
