@@ -1,0 +1,937 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Dialogue Society Signatures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{
+  --ground:#F5F7F9; --surface:#FFFFFF; --sunken:#EBEFF3;
+  --ink:#242A30; --soft:#565F67; --faint:#7C868E;
+  --line:#DCE1E6; --hair:#E9EDF1;
+  --blue:#007AAD; --brand:#008AC4; --onblue:#FFFFFF;
+  --paper:#FFFFFF; --lift:16px 34px 64px -34px rgba(24,40,52,.28);
+  --warn:#A75B0C; --ok:#1B7A4B;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#12181D; --surface:#1A2228; --sunken:#151D23;
+    --ink:#E6EBEF; --soft:#A7B2BA; --faint:#7F8B93;
+    --line:#2A343B; --hair:#212A31;
+    --blue:#4FBDE4; --brand:#3FB2DC; --onblue:#06242F;
+    --paper:#FFFFFF; --lift:16px 34px 64px -34px rgba(0,0,0,.66);
+    --warn:#E0A254; --ok:#5FC08C;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#12181D; --surface:#1A2228; --sunken:#151D23;
+  --ink:#E6EBEF; --soft:#A7B2BA; --faint:#7F8B93;
+  --line:#2A343B; --hair:#212A31;
+  --blue:#4FBDE4; --brand:#3FB2DC; --onblue:#06242F;
+  --paper:#FFFFFF; --lift:16px 34px 64px -34px rgba(0,0,0,.66);
+  --warn:#E0A254; --ok:#5FC08C;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:'IBM Plex Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:15.5px; line-height:1.62; -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px; margin:0 auto; padding:56px 26px 92px;
+  display:flex; flex-direction:column; gap:44px}
+@media(max-width:640px){.wrap{padding:30px 17px 60px; gap:34px}}
+
+.mast{display:flex; gap:22px; align-items:flex-start;
+  padding-bottom:26px; border-bottom:1px solid var(--line)}
+.mast>img{width:118px; height:39px; flex:none; margin-top:9px}
+h1{font-family:Newsreader,Georgia,'Times New Roman',serif; font-weight:500;
+  font-size:38px; line-height:1.09; letter-spacing:-.014em; margin:0 0 8px;
+  text-wrap:balance}
+@media(max-width:640px){h1{font-size:28px} .mast{gap:16px} .mast>img{width:92px;height:30px}}
+.mast p{margin:0; color:var(--soft); max-width:56ch}
+
+section{display:flex; flex-direction:column; gap:17px}
+h2{font-family:Newsreader,Georgia,'Times New Roman',serif; font-weight:500;
+  font-size:25px; letter-spacing:-.01em; margin:0; text-wrap:balance}
+.head{display:flex; flex-direction:column; gap:5px}
+.lede{margin:0; color:var(--soft); max-width:66ch}
+.eyebrow{font-size:11px; font-weight:600; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--blue); margin:0}
+
+.stage{background:var(--paper); border:1px solid var(--line); border-radius:3px;
+  box-shadow:var(--lift); padding:30px; overflow-x:auto; min-width:0}
+@media(max-width:640px){.stage{padding:18px 15px}}
+/* hold the preview at the signature's true width; .stage scrolls when narrower.
+   This sits on the wrapper, never on the table, so the copied markup stays clean. */
+#sig{min-width:432px}
+.stage-cap{display:flex; justify-content:space-between; align-items:baseline;
+  gap:14px; margin-bottom:16px; padding-bottom:11px;
+  border-bottom:1px dashed #E4E9ED; font-size:10.5px; font-weight:600;
+  letter-spacing:.13em; text-transform:uppercase; color:#8B959C}
+.stage-cap b{font-weight:400; letter-spacing:.02em; text-transform:none;
+  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; white-space:nowrap}
+
+.actions{display:flex; flex-wrap:wrap; gap:13px; align-items:center}
+button{font-family:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  border-radius:2px; padding:11px 21px; border:1px solid transparent;
+  transition:background .15s, border-color .15s, color .15s}
+button:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+.primary{background:var(--blue); color:var(--onblue)}
+.primary:hover{filter:brightness(1.12)}
+.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.ghost:hover{border-color:var(--blue); color:var(--blue)}
+.flash{font-size:14px; font-weight:600; color:var(--blue); opacity:0;
+  transition:opacity .18s}
+.flash.on{opacity:1}
+.flash.warn{color:var(--warn)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:21px}
+.cols>*{min-width:0}
+@media(max-width:730px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface); border:1px solid var(--line);
+  border-radius:3px; padding:23px}
+.card h3{margin:0 0 14px; font-size:16.5px; font-weight:600;
+  display:flex; align-items:center; gap:10px}
+.card h3::before{content:''; width:7px; height:7px; border-radius:50%;
+  background:var(--brand); flex:none}
+ol{margin:0; padding:0; list-style:none; counter-reset:s;
+  display:flex; flex-direction:column; gap:10px}
+ol li{counter-increment:s; position:relative; padding-left:32px;
+  font-size:14.5px; line-height:1.54; color:var(--soft)}
+ol li::before{content:counter(s); position:absolute; left:0; top:1px;
+  width:22px; height:22px; border-radius:50%; background:var(--sunken);
+  color:var(--ink); font-size:11.5px; font-weight:600; line-height:22px;
+  text-align:center; font-variant-numeric:tabular-nums}
+strong{color:var(--ink); font-weight:600}
+
+.note{border-left:3px solid var(--brand); background:var(--surface);
+  padding:15px 19px; font-size:14.5px; color:var(--soft)}
+.note strong{color:var(--ink)}
+
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:3px;
+  background:var(--surface)}
+table.spec{border-collapse:collapse; width:100%; min-width:640px; font-size:13.5px}
+table.spec th, table.spec td{text-align:left; padding:11px 16px;
+  border-bottom:1px solid var(--hair); vertical-align:middle}
+table.spec tbody tr:last-child th, table.spec tbody tr:last-child td{border-bottom:0}
+table.spec thead th{font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--faint); font-weight:600; background:var(--sunken)}
+table.spec th[scope=row]{font-weight:600; color:var(--ink); white-space:nowrap}
+table.spec td{color:var(--soft)}
+table.spec td.num{font-variant-numeric:tabular-nums;
+  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12.5px}
+.pass{color:var(--ok); font-weight:600}
+.sw{white-space:nowrap}
+.sw span{display:inline-block; width:12px; height:12px; border-radius:2px;
+  margin-right:9px; vertical-align:-1px; border:1px solid rgba(120,132,142,.45)}
+.sw code{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; color:var(--ink)}
+.sw em{color:var(--faint); font-style:normal; font-size:12px; margin-left:7px}
+
+details{border:1px solid var(--line); border-radius:3px; background:var(--surface)}
+summary{cursor:pointer; padding:14px 19px; font-weight:600; font-size:14.5px;
+  list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px}
+summary::-webkit-details-marker{display:none}
+summary em{font-style:normal; font-weight:400; font-size:12px; color:var(--faint);
+  font-family:'IBM Plex Mono',ui-monospace,monospace}
+summary::after{content:'+'; color:var(--blue); font-weight:600; font-size:17px; line-height:1}
+details[open] summary::after{content:'\2212'}
+summary:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
+.codebody{padding:0 19px 19px; display:flex; flex-direction:column; gap:13px;
+  align-items:flex-start}
+pre{margin:0; width:100%; background:var(--sunken); border:1px solid var(--hair);
+  border-radius:2px; padding:15px; overflow:auto; max-height:320px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11.5px;
+  line-height:1.62; color:var(--ink)}
+code{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.92em;
+  overflow-wrap:anywhere}   /* long paths like %appdata%\Microsoft\Signatures */
+ol li{min-width:0}
+footer{border-top:1px solid var(--line); padding-top:21px; font-size:13px;
+  color:var(--faint)}
+
+/* ---- generator form ---- */
+.build{display:grid; grid-template-columns:300px minmax(0,1fr); gap:26px;
+  align-items:start}
+.build>*{min-width:0}
+@media(max-width:800px){.build{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--surface); border:1px solid var(--line); border-radius:3px;
+  padding:22px; display:flex; flex-direction:column; gap:15px}
+.field{display:flex; flex-direction:column; gap:5px}
+.field label{font-size:12px; font-weight:600; letter-spacing:.03em; color:var(--ink)}
+.field .hint{font-size:12px; color:var(--faint); line-height:1.45}
+input[type=text], input[type=email], select{
+  font-family:inherit; font-size:14px; color:var(--ink); background:var(--ground);
+  border:1px solid var(--line); border-radius:2px; padding:9px 11px;
+  width:100%; min-width:0}
+input:focus-visible, select:focus-visible{outline:2px solid var(--blue);
+  outline-offset:-1px; border-color:var(--blue)}
+.check{display:flex; align-items:flex-start; gap:9px; font-size:13.5px;
+  color:var(--soft); line-height:1.45}
+.check input{margin:2px 0 0; accent-color:var(--blue); flex:none}
+.divider{height:1px; background:var(--hair); margin:2px 0}
+.sticky{position:sticky; top:22px; display:flex; flex-direction:column; gap:15px;
+  min-width:0}
+@media(max-width:800px){.sticky{position:static}}
+.warnbox{border-left:3px solid var(--warn); background:var(--surface);
+  padding:12px 16px; font-size:13.5px; color:var(--soft); display:none}
+.warnbox.on{display:block}
+
+.build{display:grid; grid-template-columns:300px minmax(0,1fr); gap:26px; align-items:start}
+.build>*{min-width:0}
+@media(max-width:800px){.build{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--surface); border:1px solid var(--line); border-radius:3px;
+  padding:22px; display:flex; flex-direction:column; gap:15px}
+.field{display:flex; flex-direction:column; gap:5px}
+.field label{font-size:12px; font-weight:600; letter-spacing:.03em; color:var(--ink)}
+.field .hint{font-size:12px; color:var(--faint); line-height:1.45}
+input[type=text], input[type=email], select{
+  font-family:inherit; font-size:14px; color:var(--ink); background:var(--ground);
+  border:1px solid var(--line); border-radius:2px; padding:9px 11px;
+  width:100%; min-width:0}
+input:focus-visible, select:focus-visible{outline:2px solid var(--blue);
+  outline-offset:-1px; border-color:var(--blue)}
+.check{display:flex; align-items:flex-start; gap:9px; font-size:13.5px;
+  color:var(--soft); line-height:1.45}
+.check input{margin:2px 0 0; accent-color:var(--blue); flex:none}
+.divider{height:1px; background:var(--hair); margin:2px 0}
+.sticky{position:sticky; top:22px; display:flex; flex-direction:column; gap:15px; min-width:0}
+@media(max-width:800px){.sticky{position:static}}
+.warnbox{border-left:3px solid var(--warn); background:var(--surface);
+  padding:12px 16px; font-size:13.5px; color:var(--soft); display:none}
+.warnbox.on{display:block}
+.linkout{display:none; flex-direction:column; gap:7px;
+  background:var(--surface); border:1px solid var(--line); border-radius:3px;
+  padding:14px 16px}
+.linkout.on{display:flex}
+.linkout code{display:block; word-break:break-all; font-size:11.5px;
+  color:var(--soft); line-height:1.5}
+.linkout strong{font-size:12px; letter-spacing:.03em}
+.mode{font-size:11px; font-family:'IBM Plex Mono',ui-monospace,monospace;
+  color:var(--faint); display:flex; align-items:center; gap:7px}
+.mode b{font-weight:400}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--ok); flex:none}
+.dot.embed{background:var(--warn)}
+.modes{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line);
+  border-radius:2px; overflow:hidden}
+.modes label{position:relative; margin:0; cursor:pointer}
+.modes input{position:absolute; opacity:0; width:1px; height:1px}
+.modes span{display:block; text-align:center; padding:9px 8px; font-size:13.5px;
+  font-weight:600; color:var(--soft); background:var(--ground);
+  transition:background .14s, color .14s}
+.modes label+label span{border-left:1px solid var(--line)}
+.modes input:checked+span{background:var(--blue); color:var(--onblue)}
+.modes input:focus-visible+span{outline:2px solid var(--blue); outline-offset:-2px}
+[hidden]{display:none!important}
+.tiny{background:none; border:0; padding:0; font-size:12.5px; font-weight:500;
+  color:var(--blue); text-decoration:underline; cursor:pointer; width:auto}
+.tiny:hover{filter:brightness(1.15)}
+</style>
+<div class="wrap">
+  <header class="mast">
+    <img src="data:image/png;base64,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" alt="Dialogue Society">
+    <div>
+      <h1>Make your email signature</h1>
+      <p>Personal or branch. Fill in the details, press <strong>Copy signature</strong>,
+      and paste it into Gmail, Apple Mail or Outlook. Everyone who uses this page gets
+      the same colours, the same spacing and the correct logo.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="build">
+      <form class="form" id="f" autocomplete="off">
+        <div class="field">
+          <label>Signature type</label>
+          <div class="modes" role="radiogroup" aria-label="Signature type">
+            <label><input type="radio" name="lead" value="person" checked><span>Personal</span></label>
+            <label><input type="radio" name="lead" value="org"><span>Branch</span></label>
+          </div>
+          <span class="hint" id="modehint"></span>
+        </div>
+        <div class="divider"></div>
+        <div id="g-person">
+          <div class="field">
+            <label for="i-name">Full name</label>
+            <input type="text" id="i-name" placeholder="e.g. Sadik Cinar" spellcheck="false">
+          </div>
+          <div class="field" style="margin-top:15px">
+            <label for="i-title">Job title</label>
+            <input type="text" id="i-title" placeholder="e.g. Executive Director" spellcheck="false">
+          </div>
+        </div>
+        <div class="field" id="g-strap" hidden>
+          <label for="i-strap">Second line &mdash; optional</label>
+          <input type="text" id="i-strap" placeholder="A motto, or leave empty" spellcheck="false">
+          <span class="hint">Your motto or a short description &mdash; e.g.
+          <em>Building Community Trust</em>, or <em>Enquiries and bookings</em>. Sits
+          under the name in grey. About 45 characters keeps it on one line.</span>
+        </div>
+        <div class="field">
+          <label for="i-email">Email address</label>
+          <input type="email" id="i-email" placeholder="e.g. name@dialoguesociety.org" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="i-phone">Phone or WhatsApp</label>
+          <input type="text" id="i-phone" placeholder="Optional" spellcheck="false">
+          <span class="hint">Adds a <strong>T / WA</strong> row.</span>
+        </div>
+        <div class="divider"></div>
+        <div class="field">
+          <label for="i-branch">Region</label>
+          <input type="text" id="i-branch" placeholder="Blank for head office" spellcheck="false">
+          <span class="hint">Appended to &ldquo;Dialogue Society&rdquo;. Type only the
+          region.</span>
+        </div>
+        <div class="field">
+          <label for="i-address">Office address</label>
+          <input type="text" id="i-address" value="29 High Holborn, London WC1V 6AZ" spellcheck="false">
+          <span class="hint">Change this and the region above if you are not at
+          head office.</span>
+        </div>
+        <div class="divider"></div>
+        <label class="check"><input type="checkbox" id="i-social" checked>
+          <span>Include the social links row</span></label>
+        <label class="check"><input type="checkbox" id="i-charity" checked>
+          <span>Include the charity registration line<br>
+          <span class="hint">Keep this on &mdash; it is a required disclosure.</span></span></label>
+        <div class="field">
+          <label>The King&rsquo;s Award line</label>
+          <span class="hint">Added to every signature, exactly as shown, and cannot be
+          changed here: <em>Dialogue Society North East &mdash; Recipient of The
+          King&rsquo;s Award for Voluntary Service 2026</em>.</span>
+        </div>
+        <div class="divider"></div>
+        <button class="tiny" id="forget" type="button">Forget my saved details</button>
+      </form>
+
+      <div class="sticky">
+        <div class="stage">
+          <div class="stage-cap"><span>Your signature</span><b>actual size</b></div>
+          <div id="sig"></div>
+        </div>
+        <div class="mode" id="mode"><span class="dot" id="dot"></span><b id="modetxt">checking logo&hellip;</b></div>
+        <div class="warnbox" id="warn"></div>
+        <div class="actions">
+          <button class="primary" id="copy" type="button">Copy signature</button>
+          
+          <button class="ghost" id="mylink" type="button">Copy my link</button>
+          <span class="flash" id="flash" role="status" aria-live="polite"></span>
+        </div>
+        <div class="linkout" id="linkout">
+          <strong>Your personal link</strong>
+          <code id="linkurl"></code>
+          <span class="hint">Bookmark it, or send it to someone so their details are
+          already filled in.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Adding it to your email</h2>
+      <p class="lede">Once per program. Press <strong>Copy signature</strong> first &mdash;
+      copy the preview, not the HTML. If you made your signature before v8.2, make it again and replace the old one &mdash; its images do not show in Gmail.</p>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Gmail</h3><ol>
+            <li>Press <strong>Copy signature</strong> above.</li>
+            <li>In Gmail, open the gear icon &rarr; <strong>See all settings</strong>.</li>
+            <li>On the <strong>General</strong> tab, scroll to <strong>Signature</strong> and press <strong>Create new</strong>.</li>
+            <li>Click into the editing box and paste with <strong>&#8984;V</strong>.</li>
+            <li>Under <strong>Signature defaults</strong>, select it for new emails and for replies&#8202;/&#8202;forwards.</li>
+            <li>Press <strong>Save Changes</strong> at the bottom of the page.</li>
+      </ol></div>
+      <div class="card"><h3>Apple Mail</h3><ol>
+            <li>Press <strong>Copy signature</strong> above.</li>
+            <li>In Mail, open <strong>Mail &rarr; Settings &rarr; Signatures</strong>.</li>
+            <li>Select your account, press <strong>+</strong>, and name it <em>Dialogue Society</em>.</li>
+            <li>Untick <strong>Always match my default message font</strong>. Skip this and Mail strips the styling out.</li>
+            <li>Click into the right-hand pane and paste with <strong>&#8984;V</strong>.</li>
+            <li>Set <strong>Choose Signature</strong> to it so it is added automatically.</li>
+      </ol></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Outlook on Windows</h3><ol>
+            <li>Press <strong>Copy signature</strong> above.</li>
+            <li>Open <strong>File &rarr; Options &rarr; Mail &rarr; Signatures</strong>.</li>
+            <li>Press <strong>New</strong>, name it <em>Dialogue Society</em>.</li>
+            <li>Click into the edit box and paste with <strong>Ctrl&nbsp;+&nbsp;V</strong>.</li>
+            <li>Set it as the default for <em>New messages</em> and
+            <em>Replies/forwards</em>.</li>
+      </ol></div>
+      <div class="card"><h3>iPhone and iPad</h3><ol>
+            <li>Open <strong>Settings &rarr; Apps &rarr; Mail &rarr; Signature</strong>.</li>
+            <li>Phone signatures are plain text &mdash; no logo or rule is possible.</li>
+            <li>Use four lines: your name, your job title, Dialogue Society, and
+            <code>www.dialoguesociety.org</code>.</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Which one do I use?</h2>
+      <p class="lede">The difference is who the mail is from, not how formal it is.</p>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Use Personal for your own mail</h3><p style="margin:0;color:var(--soft);font-size:14.5px;">Anything you write as yourself. A named sender is easier to reply to and easier to trust.</p></div>
+      <div class="card"><h3>Use Branch for shared inboxes</h3><p style="margin:0;color:var(--soft);font-size:14.5px;">Addresses answered by whoever is on duty &mdash; <code>info@</code>, a branch address, bookings, enquiries. Naming one person makes every reply look like it came from them.</p></div>
+      <div class="card"><h3>Use Branch for announcements</h3><p style="margin:0;color:var(--soft);font-size:14.5px;">Newsletters and mail sent by the organisation rather than by a colleague.</p></div>
+      <div class="card"><h3>Regions go on the Branch form</h3><p style="margin:0;color:var(--soft);font-size:14.5px;">The region is appended to the name &mdash; <em>Dialogue Society Birmingham</em> &mdash; so a branch reads as part of the whole.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>The house style</h2>
+      <p class="lede">Every value in both forms, with its contrast against white. Brand
+      blue stays on graphics only; text blue is the same hue darkened until it passes
+      WCAG AA.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="spec">
+        <thead><tr><th>Element</th><th>Type &mdash; Helvetica Neue</th><th>Colour</th><th>Contrast</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logo mark</th><td>Blue mark 70&times;75 on a white rounded tile (76&times;81), left of the text</td>
+            <td class="sw"><span style="background:#008AC4"></span><code>#008AC4</code><em>Brand blue</em></td>
+            <td class="num">3.87:1</td></tr>
+          <tr><th scope="row">Vertical rule</th><td>1px hairline beside the text, 24px either side</td>
+            <td class="sw"><span style="background:#DCDCDC"></span><code>#DCDCDC</code><em>Hairline</em></td>
+            <td class="num">decorative</td></tr>
+          <tr><th scope="row">Name</th><td>Bold 18px, as typed &mdash; personal</td>
+            <td class="sw"><span style="background:#424242"></span><code>#424242</code><em>Brand grey</em></td>
+            <td class="num">10.05:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Branch lead</th><td>Bold 18px &mdash; branch signatures</td>
+            <td class="sw"><span style="background:#007AAD"></span><code>#007AAD</code><em>Text blue</em></td>
+            <td class="num">4.79:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Job title / second line</th><td>Regular 12.5px</td>
+            <td class="sw"><span style="background:#6E6E6E"></span><code>#6E6E6E</code><em>Soft grey</em></td>
+            <td class="num">5.10:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Organisation</th><td>Bold 12.5px after the job title, region appended</td>
+            <td class="sw"><span style="background:#007AAD"></span><code>#007AAD</code><em>Text blue</em></td>
+            <td class="num">4.79:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Email &amp; website</th><td>Regular 12.5px, one line, divided by a bar</td>
+            <td class="sw"><span style="background:#007AAD"></span><code>#007AAD</code><em>Text blue</em></td>
+            <td class="num">4.79:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Address</th><td>Regular 12.5px</td>
+            <td class="sw"><span style="background:#424242"></span><code>#424242</code><em>Brand grey</em></td>
+            <td class="num">10.05:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Social row</th><td>Bold 12px, spaced, no separators</td>
+            <td class="sw"><span style="background:#007AAD"></span><code>#007AAD</code><em>Text blue</em></td>
+            <td class="num">4.79:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Charity line</th><td>Regular 10.5px</td>
+            <td class="sw"><span style="background:#6E6E6E"></span><code>#6E6E6E</code><em>Soft grey</em></td>
+            <td class="num">5.10:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Footer divider</th><td>1px hairline, full width, above the award</td>
+            <td class="sw"><span style="background:#DCDCDC"></span><code>#DCDCDC</code><em>Hairline</em></td>
+            <td class="num">decorative</td></tr>
+          <tr><th scope="row">King&rsquo;s Award</th><td>The award crown 40&times;36 on a white tile; recipient bold 12.5px, award on one line</td>
+            <td class="sw"><span style="background:#6B1E80"></span><code>#6B1E80</code><em>Award purple</em></td>
+            <td class="num">9.89:1 <span class="pass">AA</span></td></tr>
+          <tr><th scope="row">Card</th><td>The whole signature on white, 12/14px padding, 8px corners &mdash; keeps it readable in dark mode</td>
+            <td class="sw"><span style="background:#FFFFFF"></span><code>#FFFFFF</code><em>White</em></td>
+            <td class="num">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>House rules</h2></div>
+    <div class="tablewrap">
+      <table class="spec">
+        <thead><tr><th>Rule</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Use this page, not a colleague&rsquo;s signature</th>
+            <td>Editing someone else&rsquo;s copy is how the old house blue drifted to
+            <code>#0797C8</code> when the brand blue is <code>#008AC4</code>.</td></tr>
+          <tr><th scope="row">Write the address as your office registers it</th>
+            <td>So post, the website and search results all agree.</td></tr>
+          <tr><th scope="row">Type the region, not the whole name</th>
+            <td>The region is appended to &ldquo;Dialogue Society&rdquo;. Typing the full
+            name gives you &ldquo;Dialogue Society Dialogue Society Sheffield&rdquo;.</td></tr>
+          <tr><th scope="row">Keep the charity line</th>
+            <td>A registered charity must state its number on correspondence.</td></tr>
+          <tr><th scope="row">Branch signatures name no one</th>
+            <td>A shared inbox is answered by whoever is on duty. Putting one person on
+            it makes replies look like they came from them.</td></tr>
+          <tr><th scope="row">Nothing extra underneath &mdash; except the King&rsquo;s Award</th>
+            <td>Quotes, slogans and campaign banners sit outside the checked colour set
+            and land in every reply chain you join. The award line is the one exception:
+            it is added to every signature, with the crown and purple from the award&rsquo;s
+            official media pack. Don&rsquo;t edit, remove or restyle it after pasting.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Dialogue Society &middot; 29 High Holborn, London WC1V 6AZ &middot;
+  Registered Charity No. 1117039<br>
+  <span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;">
+  Signature app v8.10 &middot; Classic + King&rsquo;s Award &middot; dark mode</span></footer>
+</div>
+<script>/* Dialogue Society email signature -- single source of truth.
+   v8 "Classic": logo left, a thin grey rule, compact text, and an optional
+   King's Award footer under a full-width hairline.
+
+   Outlook-hardened: table cells only, explicit widths, mso-line-height-rule
+   on every line box, explicit width/height on images.
+
+   Palette
+     #008AC4  brand blue    the logo only              -- 3.87:1
+     #007AAD  text blue     links, organisation        -- 4.79:1  AA
+     #424242  brand grey    name, address              -- 10.05:1 AA
+     #6E6E6E  soft grey     job title, charity line    -- 5.10:1  AA
+     #DCDCDC  hairline      the rule and the footer divider (decorative)
+     #6B1E80  award purple  King's Award footer only   -- 9.89:1  AA
+                            (sampled from the official KAVS media pack)
+
+   Apple Mail rules this file is built around (observed, not assumed):
+     1. it strips width/height attributes and CSS widths, font sizes and line
+        heights, but leaves padding and borders alone -- so every alignment
+        here is padding, and every line is a border;
+     2. images show at their natural size -- so each PNG is exactly the size
+        it is displayed at;
+     3. no spacer cells holding &nbsp; -- they inflate when sizes are stripped.
+   Grid cells also carry box-sizing:content-box inline, so a host page that
+   sets border-box globally cannot fold padding into the declared widths.
+*/
+var DS = (function () {
+  var BLUE = '#008AC4', TXTBLUE = '#007AAD',
+      GREY = '#424242', SOFT = '#6E6E6E', HAIR = '#DCDCDC',
+      PURPLE = '#6B1E80',
+      FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+  /* Geometry -- the grid both blocks share.
+       logo 70 | 24 | 1px rule | 24 | text 300   = 419px                      */
+  var W = 419, TEXT = 300;
+
+  var SOCIALS = [
+    ['LinkedIn',  'https://www.linkedin.com/company/21820638'],
+    ['Instagram', 'https://www.instagram.com/dialoguesociety'],
+    ['Facebook',  'https://www.facebook.com/DialogueSociety'],
+    ['X',         'https://x.com/DialogueSociety'],
+    ['YouTube',   'https://www.youtube.com/@DialogueSociety']
+  ];
+
+  var LH = 'mso-line-height-rule:exactly;';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* Links never break inside a word (white-space:nowrap): on a narrow phone
+     Gmail squeezed the social row and split "Facebook" into "Fac" / "ebook"
+     (v8.9). They may still wrap BETWEEN links -- the separators end in a
+     normal space -- so the row folds onto two lines cleanly when it must. */
+  /* Dark mode (v8.10): both pictures sit on their own white rounded tile,
+     3px wider than the artwork on every side. On a white page the tile is
+     invisible; in a dark-mode client -- which darkens the page and the text
+     but never the pictures -- the transparent purple crown and blue mark
+     would otherwise sink into the dark background. The tiles are baked into
+     the PNGs (ds-mark.png 76x81, kavs-logo.png 46x42), and the cells give
+     back the 6px so the rule and the text stay where they were.            */
+  /* The whole signature sits on a white card (v8.10). Some dark-mode mail
+     views keep a message's own colours and only darken the page around it;
+     there the grey name and the purple award text sank into the dark. On the
+     card they stay as designed. Clients that invert colours turn the card
+     dark along with everything else, so nothing changes there. On a white
+     page the card is invisible apart from its 12/14px inner padding.       */
+  function card(h) {
+    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" bgcolor="#FFFFFF" ' +
+      'style="border-collapse:separate;border-spacing:0;background-color:#FFFFFF;border-radius:8px;">' +
+      '<tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:12px 14px;border-radius:8px;">\n' +
+      h + '\n</td></tr></table>';
+  }
+
+  function link(href, text, weight) {
+    return '<a href="' + esc(href) + '" style="color:' + TXTBLUE +
+      ';text-decoration:none;white-space:nowrap;' + (weight ? 'font-weight:700;' : '') + '">' +
+      esc(text) + '</a>';
+  }
+
+  function line(content, size, colour, lh, top, extra) {
+    return '<tr><td style="padding:' + top + 'px 0 0 0;font-family:' + FONT +
+      ';font-size:' + size + 'px;color:' + colour + ';line-height:' + lh + 'px;' + LH +
+      (extra || '') + '">' + content + '</td></tr>';
+  }
+
+  /* The King's Award footer, under a full-width hairline.
+     d.award = { to: 'Dialogue Society North East', year: '2026', logo: <uri> }
+
+       crown 40x36 | 16px | two lines: recipient, then the award on one line
+
+     The crown is the award emblem without its lettering and strapline, at
+     the organisation's request: at this size the lettering cannot be read,
+     and the award is named in full beside it. It replaces several rejected
+     tries (a twin block under the signature, a row sharing the rule, a badge
+     with its own purple rule) -- see CLAUDE.md.                              */
+  function award(a) {
+    var to   = esc(a.to || 'Dialogue Society');
+    var year = esc(a.year || '2026');
+    var img = '<img src="' + a.logo + '" width="46" height="42" ' +
+      'alt="The King&rsquo;s Award for Voluntary Service" ' +
+      'style="display:block;width:46px;height:42px;max-width:46px;border:0;outline:none;' +
+      'text-decoration:none;font-family:' + FONT + ';font-size:10px;color:' + PURPLE + ';">';
+    return '\n' +
+'<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="' + W + '" style="border-collapse:collapse;border-spacing:0;width:' + W + 'px;min-width:' + W + 'px;">\n' +
+'  <tr><td style="padding:18px 0 0 0;">' +
+'<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="' + W + '" style="border-collapse:collapse;border-spacing:0;width:' + W + 'px;"><tr>' +
+'<td style="box-sizing:content-box;border-top:1px solid ' + HAIR + ';padding:16px 0 0 0;">\n' +
+'    <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;border-spacing:0;">\n' +
+'      <tr>\n' +
+'        <td width="46" valign="middle" style="box-sizing:content-box;width:46px;padding:0 13px 0 0;vertical-align:middle;">' + img + '</td>\n' +
+'        <td valign="middle" style="box-sizing:content-box;padding:0;vertical-align:middle;">' +
+'<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;border-spacing:0;">' +
+  line(to, 12.5, PURPLE, 17, 0, 'font-weight:700;white-space:nowrap;') +
+  line('Recipient of <span style="font-weight:700;color:' + PURPLE + ';">The King&rsquo;s Award ' +
+       'for Voluntary Service ' + year + '</span>', 12.5, GREY, 17, 1, 'white-space:nowrap;') +
+'</table></td>\n' +
+'      </tr>\n' +
+'    </table>\n' +
+'  </td></tr></table></td></tr>\n' +
+'</table>';
+  }
+
+  /* Vertical rhythm (v8.3, tightened at the ED's request -- v8.0-8.2 read as
+     too airy in short signatures): 12.5px lines on a 16px line box; 1-2px
+     between lines of one group (name+title, email+address), 6-7px between
+     groups (identity / contact / socials / charity). Gaps are padding-top.  */
+
+  /* d = {lead, name, title, branch, strap, email, phone, address, logo,
+          socials:bool, charity:bool, award:{to,year,logo}|null}
+
+     lead:'org' is a branch signature -- no person, so the organisation leads
+     in text blue at the size the name would have taken. Anything else is a
+     personal signature: the name leads, and the job title and organisation
+     share the second line.                                                  */
+  function build(d) {
+    var lines = [];
+    var org = 'Dialogue Society' + (d.branch ? ' ' + d.branch : '');
+    var dot = '<span style="color:' + SOFT + ';">&nbsp;&middot;&nbsp;</span>';
+
+    if (d.lead === 'org') {
+      lines.push(line(esc(org), 18, TXTBLUE, 21, 0, 'font-weight:700;'));
+      if (d.strap) lines.push(line(esc(d.strap), 12.5, SOFT, 16, 2));
+    } else {
+      lines.push(line(esc(d.name), 18, GREY, 21, 0, 'font-weight:700;'));
+      var orgSpan = '<span style="font-weight:700;color:' + TXTBLUE + ';">' + esc(org) + '</span>';
+      lines.push(line(d.title ? esc(d.title) + dot + orgSpan : orgSpan, 12.5, SOFT, 16, 2));
+    }
+
+    /* contact: phone on its own line, then email | website on one line */
+    var top = 7;
+    if (d.phone) {
+      lines.push(line('<span style="font-weight:700;color:' + SOFT + ';">T&nbsp;/&nbsp;WA</span>&nbsp;&nbsp;' +
+        esc(d.phone), 12.5, GREY, 16, top));
+      top = 1;
+    }
+    var bar = '<span style="color:#9A9A9A;">&nbsp;&nbsp;|&nbsp;</span> ';
+    var web = link('https://www.dialoguesociety.org', 'dialoguesociety.org');
+    /* One line holds an address of up to 30 characters beside the website;
+       a longer one gets the website on its own line rather than overflowing
+       (the &nbsp;s around the bar leave no place to wrap).                  */
+    if (d.email && d.email.length > 30) {
+      lines.push(line(link('mailto:' + d.email, d.email), 12.5, GREY, 16, top));
+      lines.push(line(web, 12.5, GREY, 16, 1));
+    } else {
+      lines.push(line(d.email ? link('mailto:' + d.email, d.email) + bar + web : web,
+        12.5, GREY, 16, top));
+    }
+
+    /* The address is our own link (to Google Maps) in our own colour. Left as
+       plain text, Gmail on phones detects it and turns it into an underlined
+       blue link of its own (v8.9).                                          */
+    if (d.address) lines.push(line('<a href="https://maps.google.com/?q=' +
+      encodeURIComponent(d.address) + '" style="color:' + GREY + ';text-decoration:none;">' +
+      esc(d.address) + '</a>', 12.5, GREY, 16, 1));
+
+    if (d.socials) {
+      var gap = '&nbsp;&nbsp;&nbsp;&nbsp; ';
+      lines.push(line(SOCIALS.map(function (x) { return link(x[1], x[0], true); }).join(gap),
+        12, TXTBLUE, 16, 7));
+    }
+
+    if (d.charity) lines.push(line('Registered Charity No. 1117039', 10.5, SOFT, 14, 6));
+
+    var img = '<img src="' + d.logo + '" width="76" height="81" alt="Dialogue Society" ' +
+      'style="display:block;width:76px;height:81px;max-width:76px;border:0;outline:none;' +
+      'text-decoration:none;font-family:' + FONT + ';font-size:12px;font-weight:700;color:' +
+      GREY + ';">';
+
+    var tail = (d.award && d.award.logo) ? award(d.award) : '';
+
+    /* Two cells: the logo, and the text with a 1px grey left border as the
+       rule. A border, not a filled cell, so a stripped style cannot squeeze
+       it away; the gaps either side are padding, which Apple Mail keeps.    */
+    return card('' +
+'<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="' + W + '" style="border-collapse:collapse;border-spacing:0;width:' + W + 'px;min-width:' + W + 'px;">\n' +
+'  <tr>\n' +
+'    <td width="76" valign="middle" style="box-sizing:content-box;width:76px;min-width:76px;padding:0 18px 0 0;vertical-align:middle;">' + img + '</td>\n' +
+'    <td width="' + TEXT + '" valign="middle" style="box-sizing:content-box;width:' + TEXT + 'px;min-width:' + TEXT + 'px;border-left:1px solid ' + HAIR +
+      ';padding:2px 0 2px 24px;vertical-align:middle;">\n' +
+'      <table cellpadding="0" cellspacing="0" border="0" role="presentation" width="' + TEXT + '" style="border-collapse:collapse;border-spacing:0;width:' + TEXT + 'px;">' +
+        lines.join('') +
+'</table>\n' +
+'    </td>\n' +
+'  </tr>\n' +
+'</table>' + tail);
+  }
+
+  return { build: build, width: W,
+           colours: { BLUE: BLUE, TXTBLUE: TXTBLUE, GREY: GREY, SOFT: SOFT, HAIR: HAIR, PURPLE: PURPLE } };
+})();
+
+if (typeof module !== 'undefined') module.exports = DS;
+
+function mkFlash(el){
+  return function(msg,warn){
+    el.textContent=msg; el.className='flash on'+(warn?' warn':'');
+    clearTimeout(el._t); el._t=setTimeout(function(){el.className='flash';},4600);
+  };
+}
+function copyNode(node,flash){
+  var sel=window.getSelection(), r=document.createRange(), ok=false;
+  sel.removeAllRanges(); r.selectNodeContents(node); sel.addRange(r);
+  /* Put plain HTML on the clipboard, nothing else (v8.7). Left to itself,
+     Safari also puts a web archive there, with the logo and crown inside it
+     as image data; Apple Mail then turns them into attachments and lifts
+     them out of the signature's table, stacking the logo above the text.
+     Chrome writes HTML only, and pasted from Chrome the signature kept its
+     layout -- so now every browser writes what Chrome does.               */
+  function onCopy(ev){
+    try {
+      ev.clipboardData.setData('text/html', '<meta charset="utf-8">' + node.innerHTML);
+      ev.clipboardData.setData('text/plain', node.innerText);
+      ev.preventDefault();
+    } catch(x) {}
+  }
+  document.addEventListener('copy', onCopy, true);
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.removeEventListener('copy', onCopy, true);
+  sel.removeAllRanges();
+  if(ok){ flash('Copied. Now paste it into your mail client.'); return; }
+  if(navigator.clipboard && window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([node.innerHTML],{type:'text/html'}),
+      'text/plain': new Blob([node.innerText],{type:'text/plain'})
+    })]).then(function(){ flash('Copied. Now paste it into your mail client.'); },
+              function(){ flash('Select the signature above and press \u2318C.',1); });
+    return;
+  }
+  flash('Select the signature above and press \u2318C.',1);
+}
+function copyText(t,flash){
+  function ok(){ flash('HTML source copied.'); }
+  function legacy(){
+    var ta=document.createElement('textarea'); ta.value=t;
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var d=false; try{ d=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    d?ok():flash('Select the code and press \u2318C.',1);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(ok, legacy);
+  } else legacy();
+}
+
+/* ------------------------------------------------------------------ config
+   Signature images are LINKED, not embedded. Embedded (data:) images looked
+   self-contained, but Apple Mail sends them as they are and Gmail -- and
+   other webmail -- refuses to show data: images, so recipients saw a broken
+   picture and the alt text (reported by the ED, November 2026).
+
+   The two images live next to this page: ds-mark.png (70x75) and
+   kavs-logo.png (40x36). Deploy them with index.html. Each signature links
+   to them by full https address, so they must stay at that address for as
+   long as mail that uses them is read.
+
+   ASSET_BASE blank = the folder this page is served from (needs https).
+   To move the images somewhere more permanent, e.g. dialoguesociety.org,
+   upload both files there and set ASSET_BASE to that folder, ending in /.
+   If the images cannot be loaded, the page falls back to embedded copies
+   and shows a warning, because those signatures will break in Gmail.      */
+var ASSET_BASE = '';
+/* ----------------------------------------------------------------------- */
+
+(function(){
+  var EMBEDDED = "data:image/png;base64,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";
+  var AWARD = Object.freeze({ to: 'Dialogue Society North East', year: '2026',
+                              logo: "data:image/png;base64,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" });
+  var EMBEDDED_KAVS = AWARD.logo, kavs = EMBEDDED_KAVS, linked = false;
+  var logo = EMBEDDED, raw = '', ready = false;
+  var flash = mkFlash(document.getElementById('flash'));
+  var sig = document.getElementById('sig'), warn = document.getElementById('warn');
+  var KEYS = ['name','title','strap','branch','email','phone','address','social','charity'];
+  var STORE = 'ds-signature-v1';
+
+  function el(k){ return document.getElementById('i-'+k); }
+  function val(k){ var e=el(k); return e.type==='checkbox' ? e.checked : e.value.trim(); }
+  function set(k,v){ var e=el(k); if(e.type==='checkbox') e.checked=!!v; else e.value=v; }
+
+  var radios = [].slice.call(document.querySelectorAll('input[name=lead]'));
+  function lead(){
+    for (var i=0;i<radios.length;i++) if (radios[i].checked) return radios[i].value;
+    return 'person';
+  }
+  function setLead(v){
+    radios.forEach(function(r){ r.checked = (r.value === (v === 'org' ? 'org' : 'person')); });
+  }
+  function applyMode(){
+    var org = lead() === 'org';
+    document.getElementById('g-person').hidden = org;
+    document.getElementById('g-strap').hidden  = !org;
+    document.getElementById('modehint').innerHTML = org
+      ? 'For a shared branch address. No person is named \u2014 the branch leads.'
+      : 'For one member of staff, with their name and job title.';
+  }
+  radios.forEach(function(r){
+    r.addEventListener('change', function(){ applyMode(); render(); save(); });
+  });
+
+  /* ---- images: linked by https address; embedded only as a fallback ----- */
+  function resolveLogo(done){
+    var base = ASSET_BASE;
+    if (!base && location.protocol === 'https:') {
+      try { base = new URL('.', location.href).href; } catch(e) { base = ''; }
+    }
+    if (!base) return done('embedded');
+    var want = { mark: base + 'ds-mark.png', crown: base + 'kavs-logo.png' }, left = 2, okN = 0;
+    function one(url, set){
+      var probe = new Image();
+      probe.onload  = function(){ set(url); okN++; fin(); };
+      probe.onerror = fin;
+      probe.src = url;
+    }
+    function fin(){ if (--left) return; linked = (okN === 2); done(linked ? 'linked' : 'failed'); }
+    one(want.mark,  function(u){ logo = u; });
+    one(want.crown, function(u){ kavs = u; });
+  }
+
+  /* ---- state ---------------------------------------------------------- */
+  function save(){
+    if (!ready) return;
+    try {
+      var d = { lead: lead() }; KEYS.forEach(function(k){ d[k] = val(k); });
+      localStorage.setItem(STORE, JSON.stringify(d));
+    } catch(e) {}
+  }
+  function load(){
+    try {
+      var d = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (d) {
+        KEYS.forEach(function(k){ if (k in d) set(k, d[k]); });
+        if (d.lead) setLead(d.lead);
+      }
+      return !!d;
+    } catch(e) { return false; }
+  }
+  function fromQuery(){
+    var q, any = false;
+    try { q = new URLSearchParams(location.search); } catch(e) { return false; }
+    if (q.has('lead')) { setLead(q.get('lead')); any = true; }
+    KEYS.forEach(function(k){
+      if (!q.has(k)) return;
+      var v = q.get(k);
+      set(k, (k==='social'||k==='charity') ? v !== '0' : v);
+      any = true;
+    });
+    return any;
+  }
+  function myLink(){
+    var q = [];
+    var org = lead() === 'org';
+    if (org) q.push('lead=org');
+    KEYS.forEach(function(k){
+      if (org  && (k==='name' || k==='title')) return;   /* not used in this mode */
+      if (!org && k==='strap') return;
+      var v = val(k);
+      if (k==='social'||k==='charity') { if (!v) q.push(k+'=0'); return; }
+      if (v) q.push(k+'='+encodeURIComponent(v));
+    });
+    return location.origin + location.pathname + (q.length ? '?'+q.join('&') : '');
+  }
+
+  /* ---- render --------------------------------------------------------- */
+  function render(){
+    var branch = val('branch'),
+        trimmed = branch.replace(/^\s*dialogue\s+society\s*/i,''),
+        stripped = trimmed !== branch;
+    var org = lead() === 'org';
+    raw = DS.build({ lead: org ? 'org' : 'person',
+                     name: val('name') || 'Your Name', title: val('title'),
+                     strap: val('strap'), branch: trimmed,
+                     email: val('email'), phone: val('phone'),
+                     address: val('address'), socials: val('social'),
+                     charity: val('charity'), logo: logo,
+                     award: { to: AWARD.to, year: AWARD.year, logo: kavs } });   /* always on, never editable */
+    sig.innerHTML = raw;
+    var m = [];
+    if (!org && !val('name')) m.push('Add your name.');
+    if (!val('email')) m.push('Add your email address.');
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) m.push('That email address looks incomplete.');
+    else if (!/@dialoguesociety\.org$/i.test(val('email'))) m.push('That is not a dialoguesociety.org address.');
+    if (org && !val('branch')) m.push('No region set, so this reads as the head office signature.');
+    if (org && val('strap').length > 45)
+      m.push('That second line is ' + val('strap').length + ' characters, so it will wrap '
+             + 'onto two lines. Around 45 keeps it on one.');
+    if (!val('address')) m.push('Add your office address.');
+    if (!val('charity')) m.push('The charity registration line is switched off.');
+    if (ready && !linked) m.push('<strong>Images are embedded, so Gmail and other webmail will not show them.</strong> '
+      + 'Open this page from its web address to make a signature, not from a saved copy.');
+    if (stripped) m.push('Dropped &ldquo;Dialogue Society&rdquo; from the region box &mdash; it is already on that line.');
+    warn.innerHTML = m.join('<br>');
+    warn.className = m.length ? 'warnbox on' : 'warnbox';
+  }
+
+  /* ---- wire up -------------------------------------------------------- */
+  KEYS.forEach(function(k){
+    var e = el(k);
+    e.addEventListener('input',  function(){ render(); save(); });
+    e.addEventListener('change', function(){ render(); save(); });
+  });
+  document.getElementById('f').addEventListener('submit', function(e){ e.preventDefault(); });
+  /* No copying a signature whose pictures are embedded: Gmail shows those as
+     blank boxes (seen 30 Nov 2026, a branch signature made while the images
+     were not reachable on the site). Make it from the web address instead. */
+  document.getElementById('copy').addEventListener('click', function(){
+    if (!linked) {
+      flash('Not copied: the logo would be blank in Gmail. Open this page from its web address.', 1);
+      warn.className = 'warnbox on';
+      return;
+    }
+    copyNode(sig, flash);
+  });
+  document.getElementById('mylink').addEventListener('click', function(){
+    var u = myLink();
+    document.getElementById('linkurl').textContent = u;
+    document.getElementById('linkout').className = 'linkout on';
+    copyText(u, function(){ flash('Your link is copied.'); });
+  });
+  
+  document.getElementById('forget').addEventListener('click', function(){
+    try { localStorage.removeItem(STORE); } catch(e) {}
+    flash('Saved details cleared. They will come back if you keep typing.');
+  });
+
+  /* ---- boot ----------------------------------------------------------- */
+  load();
+  fromQuery();                             /* a shared link wins over saved state */
+  applyMode();
+  ready = true;
+  render();
+  resolveLogo(function(state){
+    var dot = document.getElementById('dot'), txt = document.getElementById('modetxt');
+    if (state === 'linked') {
+      dot.className = 'dot';
+      txt.textContent = 'images linked — they show in Gmail, Apple Mail and Outlook';
+    } else {
+      if (!linked) { logo = EMBEDDED; kavs = EMBEDDED_KAVS; }
+      dot.className = 'dot embed';
+      txt.textContent = state === 'failed'
+        ? 'images could not be loaded from this site — embedded copies used; Gmail will not show them'
+        : 'images embedded — Gmail will not show them; open this page from its web address';
+    }
+    render();
+  });
+})();
+</script>
+</body></html>
